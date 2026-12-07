@@ -20,7 +20,7 @@ type TimeRange = typeof TIME_RANGES[number]["value"];
 const chartConfig = {
   netWorth: {
     label: "Net Worth",
-    color: "#575279",
+    color: "#0a0a0a",
   },
 } satisfies ChartConfig;
 
@@ -76,11 +76,11 @@ const NetWorthChart: React.FC<NetWorthChartProps> = ({
   const percentageChange = previousNetWorth !== 0 ? (netWorthChange / Math.abs(previousNetWorth)) * 100 : 0;
 
   // Chart styling
-  const chartColor = isDark ? "#575279" : "#575279";
-  const gridColor = isDark ? "#44415a" : "#efeef5";
-  const textColor = isDark ? "#e0def4" : "#575279";
-  const tooltipBgColor = isDark ? "#2a273f" : "#ffffff";
-  const tooltipBorderColor = isDark ? "#44415a" : "#dfdee8";
+  const chartColor = isDark ? "#fff0a3" : "#0a0a0a";
+  const gridColor = isDark ? "#333333" : "#e6e6e3";
+  const textColor = isDark ? "#f5f5f5" : "#0a0a0a";
+  const tooltipBgColor = isDark ? "#161616" : "#ffffff";
+  const tooltipBorderColor = isDark ? "#333333" : "#cfcfcb";
 
   // Custom tooltip component
   const CustomTooltip = ({ active, payload, label }: any) => {
@@ -269,12 +269,12 @@ const NetWorthChart: React.FC<NetWorthChartProps> = ({
               />
               <Tooltip 
                 content={<CustomTooltip />}
-                cursor={{ stroke: isDark ? "#908caa" : "#9893a5", strokeWidth: 1 }}
+                cursor={{ stroke: isDark ? "#a3a3a3" : "#5f5f5f", strokeWidth: 1 }}
               />
               <Area
                 type="monotone"
                 dataKey="balance"
-                stroke={isDark ? "#908caa" : "#9893a5"}
+                stroke={isDark ? "#a3a3a3" : "#5f5f5f"}
                 fillOpacity={1}
                 fill="url(#colorNetWorth)"
               />

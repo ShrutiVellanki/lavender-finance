@@ -2,102 +2,108 @@
 
 /* Static palette colors — safe to inline (never change at runtime) */
 @theme inline {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "SF Mono", "Fira Code", "Fira Mono", "Roboto Mono", monospace;
 
-  --color-lavenderDawn-base: #fafafc;
+  --color-lavenderDawn-base: #f3f3f1;
   --color-lavenderDawn-surface: #ffffff;
-  --color-lavenderDawn-overlay: #f3f2f7;
-  --color-lavenderDawn-muted: #9893a5;
-  --color-lavenderDawn-subtle: #797593;
-  --color-lavenderDawn-text: #575279;
-  --color-lavenderDawn-love: #b4637a;
-  --color-lavenderDawn-gold: #ea9d34;
-  --color-lavenderDawn-rose: #d7827e;
-  --color-lavenderDawn-pine: #286983;
-  --color-lavenderDawn-foam: #56949f;
-  --color-lavenderDawn-iris: #907aa9;
-  --color-lavenderDawn-highlightLow: #efeef5;
-  --color-lavenderDawn-highlightMed: #dfdee8;
-  --color-lavenderDawn-highlightHigh: #d0cfd9;
+  --color-lavenderDawn-overlay: #ececea;
+  --color-lavenderDawn-muted: #5f5f5f;
+  --color-lavenderDawn-subtle: #4d4d4d;
+  --color-lavenderDawn-text: #0a0a0a;
+  --color-lavenderDawn-love: #b42318;
+  --color-lavenderDawn-gold: #9a5b00;
+  --color-lavenderDawn-rose: #c2410c;
+  --color-lavenderDawn-pine: #1f3a5f;
+  --color-lavenderDawn-foam: #0f7a3d;
+  --color-lavenderDawn-iris: #0a0a0a;
+  --color-lavenderDawn-highlightLow: #e6e6e3;
+  --color-lavenderDawn-highlightMed: #cfcfcb;
+  --color-lavenderDawn-highlightHigh: #a8a8a3;
 
-  --color-lavenderMoon-base: #1e1e2e;
-  --color-lavenderMoon-surface: #262639;
-  --color-lavenderMoon-overlay: #2f2f44;
-  --color-lavenderMoon-muted: #6e6c88;
-  --color-lavenderMoon-subtle: #8e8ca6;
-  --color-lavenderMoon-text: #cdcce0;
-  --color-lavenderMoon-love: #d4708a;
-  --color-lavenderMoon-gold: #d9ae6e;
-  --color-lavenderMoon-rose: #d29290;
-  --color-lavenderMoon-pine: #3a84a4;
-  --color-lavenderMoon-foam: #89bcc6;
-  --color-lavenderMoon-iris: #af9ad2;
-  --color-lavenderMoon-highlightLow: #282842;
-  --color-lavenderMoon-highlightMed: #3a3a54;
-  --color-lavenderMoon-highlightHigh: #4c4c65;
+  --color-lavenderMoon-base: #0a0a0a;
+  --color-lavenderMoon-surface: #161616;
+  --color-lavenderMoon-overlay: #1f1f1f;
+  --color-lavenderMoon-muted: #a3a3a3;
+  --color-lavenderMoon-subtle: #c4c4c4;
+  --color-lavenderMoon-text: #f5f5f5;
+  --color-lavenderMoon-love: #ff8a80;
+  --color-lavenderMoon-gold: #f5b041;
+  --color-lavenderMoon-rose: #fb923c;
+  --color-lavenderMoon-pine: #93c5fd;
+  --color-lavenderMoon-foam: #6ee7a0;
+  --color-lavenderMoon-iris: #fff0a3;
+  --color-lavenderMoon-highlightLow: #222222;
+  --color-lavenderMoon-highlightMed: #333333;
+  --color-lavenderMoon-highlightHigh: #474747;
 
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
+  /* Brand yellow, shared with shrutivellanki.com. Fills only (chips, active
+     states, selection); text on it is always ink. */
+  --color-brand-yellow: #ffd400;
+  --color-brand-yellow-soft: #fff0a3;
+  --color-brand-ink: #0a0a0a;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
 }
 
 /* Semantic tokens — output as CSS custom properties so dark mode can override */
 @theme {
-  --color-background: #fafafc;
-  --color-foreground: #575279;
-  --color-border: #dfdee8;
-  --color-input: #dfdee8;
-  --color-ring: #907aa9;
-  --color-primary: #907aa9;
+  --color-background: #f3f3f1;
+  --color-foreground: #0a0a0a;
+  --color-border: #cfcfcb;
+  --color-input: #cfcfcb;
+  --color-ring: #0a0a0a;
+  --color-primary: #0a0a0a;
   --color-primary-foreground: #ffffff;
-  --color-secondary: #efeef5;
-  --color-secondary-foreground: #575279;
-  --color-destructive: #b4637a;
+  --color-secondary: #ececea;
+  --color-secondary-foreground: #0a0a0a;
+  --color-destructive: #b42318;
   --color-destructive-foreground: #ffffff;
-  --color-muted: #efeef5;
-  --color-muted-foreground: #9893a5;
-  --color-accent: #efeef5;
-  --color-accent-foreground: #575279;
+  --color-muted: #ececea;
+  --color-muted-foreground: #5f5f5f;
+  --color-accent: #fff0a3;
+  --color-accent-foreground: #0a0a0a;
   --color-popover: #ffffff;
-  --color-popover-foreground: #575279;
+  --color-popover-foreground: #0a0a0a;
   --color-card: #ffffff;
-  --color-card-foreground: #575279;
-  --color-chart-1: #907aa9;
-  --color-chart-2: #56949f;
-  --color-chart-3: #286983;
-  --color-chart-4: #ea9d34;
-  --color-chart-5: #d7827e;
+  --color-card-foreground: #0a0a0a;
+  --color-chart-1: #0a0a0a;
+  --color-chart-2: #0f7a3d;
+  --color-chart-3: #1f3a5f;
+  --color-chart-4: #9a5b00;
+  --color-chart-5: #c2410c;
 }
 
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 [data-theme="dark"] {
-  --color-background: #1e1e2e;
-  --color-foreground: #cdcce0;
-  --color-border: #3a3a54;
-  --color-input: #3a3a54;
-  --color-ring: #af9ad2;
-  --color-primary: #af9ad2;
-  --color-primary-foreground: #1e1e2e;
-  --color-secondary: #282842;
-  --color-secondary-foreground: #cdcce0;
-  --color-destructive: #d4708a;
-  --color-destructive-foreground: #cdcce0;
-  --color-muted: #282842;
-  --color-muted-foreground: #6e6c88;
-  --color-accent: #282842;
-  --color-accent-foreground: #cdcce0;
-  --color-popover: #262639;
-  --color-popover-foreground: #cdcce0;
-  --color-card: #262639;
-  --color-card-foreground: #cdcce0;
-  --color-chart-1: #af9ad2;
-  --color-chart-2: #89bcc6;
-  --color-chart-3: #3a84a4;
-  --color-chart-4: #d9ae6e;
-  --color-chart-5: #d29290;
+  --color-background: #0a0a0a;
+  --color-foreground: #f5f5f5;
+  --color-border: #333333;
+  --color-input: #333333;
+  --color-ring: #fff0a3;
+  --color-primary: #fff0a3;
+  --color-primary-foreground: #0a0a0a;
+  --color-secondary: #1f1f1f;
+  --color-secondary-foreground: #f5f5f5;
+  --color-destructive: #ff8a80;
+  --color-destructive-foreground: #0a0a0a;
+  --color-muted: #1f1f1f;
+  --color-muted-foreground: #a3a3a3;
+  --color-accent: #fff0a3;
+  --color-accent-foreground: #0a0a0a;
+  --color-popover: #161616;
+  --color-popover-foreground: #f5f5f5;
+  --color-card: #161616;
+  --color-card-foreground: #f5f5f5;
+  --color-chart-1: #fff0a3;
+  --color-chart-2: #6ee7a0;
+  --color-chart-3: #93c5fd;
+  --color-chart-4: #f5b041;
+  --color-chart-5: #fb923c;
 }
 
 @layer base {}
@@ -110,13 +116,8 @@
 }
 
 ::selection {
-  background: var(--color-lavenderDawn-iris);
-  color: white;
-}
-
-[data-theme="dark"] ::selection {
-  background: var(--color-lavenderMoon-iris);
-  color: var(--color-lavenderMoon-base);
+  background: var(--color-brand-yellow-soft);
+  color: var(--color-brand-ink);
 }
 
 html {
@@ -125,12 +126,11 @@ html {
 }
 
 body {
-  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-family: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, -apple-system, sans-serif;
   background: var(--color-lavenderDawn-base);
   color: var(--color-lavenderDawn-text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   line-height: 1.6;
   letter-spacing: -0.011em;
 }
@@ -190,7 +190,7 @@ body {
   color: var(--color-primary-foreground);
   font-size: 0.875rem;
   font-weight: 500;
-  border-radius: 0 0 8px 0;
+  border-radius: 0 0 6px 0;
   text-decoration: none;
 }
 .skip-to-content:focus {

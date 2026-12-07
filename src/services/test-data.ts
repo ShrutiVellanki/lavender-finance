@@ -347,7 +347,7 @@ export const spendingSummary: SpendingSummary[] = (() => {
 
 export const userSettings: UserSettings = {
   name: "Shruti Vellanki",
-  email: "shruti@lavenderfinance.com",
+  email: "shruti@example.com",
   phone: "+1 (555) 867-4832",
   currency: "USD",
 };
