@@ -31,7 +31,7 @@ function loadSavedCurrency(): CurrencyCode | null {
   return null
 }
 
-export function CurrencyProvider({ children, defaultCurrency = "USD" }: { children: ReactNode; defaultCurrency?: CurrencyCode }) {
+export function CurrencyProvider({ children, defaultCurrency = "CAD" }: { children: ReactNode; defaultCurrency?: CurrencyCode }) {
   const [currency, setCurrency] = useState<CurrencyCode>(() => loadSavedCurrency() ?? defaultCurrency)
 
   const formatCurrency = useCallback(

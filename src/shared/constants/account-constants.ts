@@ -21,5 +21,9 @@ export const accountSubtypeLabels: Record<AccountSubtype, string> = {
   [AccountSubtype.MORTGAGE]: "Mortgage",
   [AccountSubtype.CAR]: "Car",
   [AccountSubtype.PRIMARY_HOME]: "Primary Home",
+  [AccountSubtype.TFSA]: "TFSA",
+  [AccountSubtype.RRSP]: "RRSP",
+  [AccountSubtype.FHSA]: "FHSA",
+  [AccountSubtype.STUDENT_LOAN]: "Student Loan",
   [AccountSubtype.OTHER]: "Other"
 }; 

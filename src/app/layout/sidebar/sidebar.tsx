@@ -11,12 +11,14 @@ import {
   Sun,
   Moon,
   ExternalLink,
+  LogOut,
 } from "lucide-react"
 import { Sidebar as SidebarUI } from "@/shared/components/Sidebar"
 import { useTheme } from "@/shared/components/ThemeProvider"
 import { Tooltip } from "@/shared/components/Tooltip"
 import { useTranslation } from "react-i18next"
 import type { NavItem } from "@/shared/components/Sidebar"
+import { useAuth } from "@/features/auth/auth"
 
 interface AppSidebarProps {
   isCollapsed: boolean
@@ -46,6 +48,7 @@ export const AppSidebar = ({ isCollapsed, onCollapsedChange, onNavigate, isMobil
   const navigate = useNavigate()
   const { t } = useTranslation()
   const { theme, setTheme } = useTheme()
+  const { session, signOut } = useAuth()
 
   const [popoverOpen, setPopoverOpen] = useState(false)
   const popoverRef = useRef<HTMLDivElement>(null)
@@ -125,7 +128,7 @@ export const AppSidebar = ({ isCollapsed, onCollapsedChange, onNavigate, isMobil
         {!isCollapsed && (
           <div className="min-w-0 flex-1">
             <p className="text-[13px] font-medium text-lavenderDawn-text dark:text-lavenderMoon-text truncate tracking-[-0.01em]">Shruti Vellanki</p>
-            <p className="text-[11px] text-lavenderDawn-muted dark:text-lavenderMoon-muted truncate">{t("common.personal")}</p>
+            <p className="text-[11px] text-lavenderDawn-muted dark:text-lavenderMoon-muted truncate">{session?.mode === "demo" ? t("auth.demoBadge") : t("common.personal")}</p>
           </div>
         )}
       </div>
@@ -154,6 +157,14 @@ export const AppSidebar = ({ isCollapsed, onCollapsedChange, onNavigate, isMobil
           >
             {theme === "dark" ? <Sun className="w-4 h-4 shrink-0" /> : <Moon className="w-4 h-4 shrink-0" />}
             <span>{theme === "dark" ? t("settings.themeLight") : t("settings.themeDark")}</span>
+          </button>
+
+          <button
+            onClick={() => { setPopoverOpen(false); signOut(); navigate("/login") }}
+            className={popoverItemCls}
+          >
+            <LogOut className="w-4 h-4 shrink-0" />
+            <span>{session?.mode === "demo" ? t("auth.exitDemo") : t("auth.signOut")}</span>
           </button>
 
           <div className="my-1 border-t border-lavenderDawn-highlightLow dark:border-lavenderMoon-highlightLow" />

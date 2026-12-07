@@ -7,18 +7,21 @@ import Budget from "@/features/budget/pages/Budget"
 import Cards from "@/features/cards/pages/Cards"
 import Settings from "@/features/settings/pages/Settings"
 import NotFound from "@/app/NotFound"
+import Login from "@/features/auth/pages/Login"
+import { RequireAuth } from "@/features/auth/auth"
 
 export function AppRouter() {
   return (
     <Routes>
-      <Route path="/" element={<Dashboard />} />
-      <Route path="/accounts" element={<Accounts />} />
-      <Route path="/accounts/:id" element={<AccountDetail />} />
-      <Route path="/transactions" element={<Transactions />} />
-      <Route path="/budget" element={<Budget />} />
-      <Route path="/cards" element={<Cards />} />
-      <Route path="/settings" element={<Settings />} />
-      <Route path="*" element={<NotFound />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/" element={<RequireAuth><Dashboard /></RequireAuth>} />
+      <Route path="/accounts" element={<RequireAuth><Accounts /></RequireAuth>} />
+      <Route path="/accounts/:id" element={<RequireAuth><AccountDetail /></RequireAuth>} />
+      <Route path="/transactions" element={<RequireAuth><Transactions /></RequireAuth>} />
+      <Route path="/budget" element={<RequireAuth><Budget /></RequireAuth>} />
+      <Route path="/cards" element={<RequireAuth><Cards /></RequireAuth>} />
+      <Route path="/settings" element={<RequireAuth><Settings /></RequireAuth>} />
+      <Route path="*" element={<RequireAuth><NotFound /></RequireAuth>} />
     </Routes>
   )
 }
