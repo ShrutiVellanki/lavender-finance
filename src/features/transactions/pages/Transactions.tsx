@@ -19,7 +19,7 @@ import { CATEGORY_ICON, STATUS_ICON } from "@/shared/constants/category-icons";
 import { useDocumentTitle } from "@/shared/hooks/useDocumentTitle";
 
 
-const CATEGORIES: TransactionCategory[] = ["Groceries", "Dining", "Transport", "Shopping", "Utilities", "Income", "Transfer", "Entertainment"];
+const CATEGORIES: TransactionCategory[] = ["Housing", "Groceries", "Dining", "Transport", "Utilities", "Shopping", "Health", "Entertainment", "Travel", "Income", "Transfer"];
 const STATUSES: TransactionStatus[] = ["completed", "pending", "failed"];
 const STATUS_VARIANT: Record<string, "success" | "warning" | "danger"> = { completed: "success", pending: "warning", failed: "danger" };
 
@@ -95,9 +95,15 @@ export default function Transactions() {
   useEffect(() => { setCurrentPage(1); }, [categoryFilter, statusFilter, searchMerchant, accountFilter]);
 
   const { totalIncome, totalExpenses, net } = useMemo(() => {
-    let income = 0, expenses = 0;
-    filtered.forEach((t) => { if (t.amount >= 0) income += t.amount; else expenses += Math.abs(t.amount); });
-    return { totalIncome: income, totalExpenses: expenses, net: income - expenses };
+    // Transfers between your own accounts are neither income nor spending, and
+    // failed payments never moved money. Sum in cents to avoid float drift.
+    let incomeCents = 0, expenseCents = 0;
+    filtered.forEach((t) => {
+      if (t.category === "Transfer" || t.status === "failed") return;
+      const cents = Math.round(t.amount * 100);
+      if (cents >= 0) incomeCents += cents; else expenseCents -= cents;
+    });
+    return { totalIncome: incomeCents / 100, totalExpenses: expenseCents / 100, net: (incomeCents - expenseCents) / 100 };
   }, [filtered]);
 
   useDocumentTitle(t("transactions.title"));

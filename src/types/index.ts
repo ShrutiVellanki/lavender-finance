@@ -19,6 +19,10 @@ export enum AccountSubtype {
   MORTGAGE = "mortgage",
   CAR = "car",
   PRIMARY_HOME = "primary_home",
+  TFSA = "tfsa",
+  RRSP = "rrsp",
+  FHSA = "fhsa",
+  STUDENT_LOAN = "student_loan",
   OTHER = "other"
 }
 
@@ -63,6 +67,7 @@ export interface ChartOptions {
 }
 
 export type TransactionCategory =
+  | "Housing"
   | "Groceries"
   | "Dining"
   | "Transport"
@@ -71,6 +76,8 @@ export type TransactionCategory =
   | "Income"
   | "Transfer"
   | "Entertainment"
+  | "Health"
+  | "Travel"
 
 export type TransactionStatus = "completed" | "pending" | "failed"
 
