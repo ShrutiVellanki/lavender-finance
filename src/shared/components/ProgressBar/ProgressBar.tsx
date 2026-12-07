@@ -20,13 +20,16 @@ export function ProgressBar({
   size = "default",
   className,
 }: ProgressBarProps) {
+  // Only the bar is capped at 100%; the label reports the real value so
+  // going over (e.g. $342 of a $150 budget) is visible, not hidden as "$150 / $150".
   const clamped = Math.min(Math.max(value, 0), max)
   const pct = max > 0 ? (clamped / max) * 100 : 0
-  const resolvedVariant = autoVariant ? resolveVariant(clamped, max) : variant
+  const actualPct = max > 0 ? (Math.max(value, 0) / max) * 100 : 0
+  const resolvedVariant = autoVariant ? resolveVariant(value, max) : variant
 
   const formatted = valueFormatter
-    ? valueFormatter(clamped, max)
-    : `${Math.round(pct)}%`
+    ? valueFormatter(value, max)
+    : `${Math.round(actualPct)}%`
 
   return (
     <div className={cn("w-full", className)}>

@@ -34,7 +34,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <TrendingUp className="w-[22px] h-[22px] shrink-0 p-1 rounded-full bg-brand-yellow-soft text-brand-ink ring-2 ring-brand-ink" />
             {!collapsed && (
               <span className="text-[15px] font-semibold tracking-[-0.02em] text-lavenderDawn-text dark:text-lavenderMoon-text truncate">
-                Lavender Finance
+                Brightside Finance
               </span>
             )}
           </div>

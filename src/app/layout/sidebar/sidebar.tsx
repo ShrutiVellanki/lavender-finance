@@ -81,7 +81,7 @@ export const AppSidebar = ({ isCollapsed, onCollapsedChange, onNavigate, isMobil
   }))
 
   const brand = (
-    <Link to="/" className="flex items-center gap-2.5 min-w-0" aria-label={isCollapsed ? "Lavender Finance — Home" : undefined}>
+    <Link to="/" className="flex items-center gap-2.5 min-w-0" aria-label={isCollapsed ? "Brightside Finance — Home" : undefined}>
       <svg width="24" height="24" viewBox="0 0 32 32" fill="none" className="shrink-0" aria-hidden="true">
         <circle cx="16" cy="16" r="14.5" fill="#fff0a3" stroke="#0a0a0a" strokeWidth="3" />
         <path d="M8.5 20.5l5-5 3.5 3.5 6.5-7" stroke="#0a0a0a" strokeWidth="2.75" strokeLinecap="round" strokeLinejoin="round" />
@@ -89,7 +89,7 @@ export const AppSidebar = ({ isCollapsed, onCollapsedChange, onNavigate, isMobil
       </svg>
       {!isCollapsed && (
         <span className="text-[15px] font-extrabold tracking-[-0.02em] text-lavenderDawn-text dark:text-lavenderMoon-text truncate">
-          Lavender Finance
+          Brightside Finance
         </span>
       )}
     </Link>

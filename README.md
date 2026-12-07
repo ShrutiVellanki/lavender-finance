@@ -1,4 +1,4 @@
-# Lavender Finance
+# Brightside Finance
 
 **[Live Demo](https://lavender-finance.vercel.app)**
 
