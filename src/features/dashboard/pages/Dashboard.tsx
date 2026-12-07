@@ -31,7 +31,7 @@ import { useDocumentTitle } from "@/shared/hooks/useDocumentTitle";
 interface FetchError { message: string }
 
 const spendingChartConfig = {
-  amount: { label: "Spent", color: "#907aa9" },
+  amount: { label: "Spent", color: "#0a0a0a" },
 } satisfies ChartConfig;
 
 const STATUS_VARIANT: Record<string, "success" | "warning" | "danger"> = {
@@ -99,8 +99,8 @@ export default function Dashboard() {
   if (error) return <ErrorDisplay message={error} onRetry={fetchData} title={t("common.error")} />;
 
   const recentTx = transactions.slice(0, 5);
-  const gridColor = isDark ? "#44415a" : "#efeef5";
-  const barFill = isDark ? "#c4a7e7" : "#907aa9";
+  const gridColor = isDark ? "#333333" : "#e6e6e3";
+  const barFill = isDark ? "#fff0a3" : "#0a0a0a";
 
   return (
     <Layout>
@@ -159,9 +159,9 @@ export default function Dashboard() {
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={spending} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke={gridColor} opacity={0.5} />
-                    <XAxis dataKey="category" tick={{ fill: isDark ? "#e0def4" : "#575279", fontSize: 11 }} tickLine={false} axisLine={false} />
-                    <YAxis tick={{ fill: isDark ? "#e0def4" : "#575279", fontSize: 11 }} tickLine={false} axisLine={false} tickFormatter={(v) => `$${v}`} />
-                    <RechartsTooltip content={<ChartTooltipContent valueFormatter={(v) => formatCurrency(v)} />} cursor={{ fill: isDark ? "rgba(196,167,231,0.06)" : "rgba(144,122,169,0.06)" }} />
+                    <XAxis dataKey="category" tick={{ fill: isDark ? "#f5f5f5" : "#0a0a0a", fontSize: 11 }} tickLine={false} axisLine={false} />
+                    <YAxis tick={{ fill: isDark ? "#f5f5f5" : "#0a0a0a", fontSize: 11 }} tickLine={false} axisLine={false} tickFormatter={(v) => `$${v}`} />
+                    <RechartsTooltip content={<ChartTooltipContent valueFormatter={(v) => formatCurrency(v)} />} cursor={{ fill: isDark ? "rgba(255,240,163,0.08)" : "rgba(10,10,10,0.05)" }} />
                     <Bar dataKey="amount" fill={barFill} radius={[6, 6, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>

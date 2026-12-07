@@ -26,8 +26,8 @@ import { useDocumentTitle } from "@/shared/hooks/useDocumentTitle";
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 const budgetChartConfig = {
-  budget: { label: "Budget", color: "#908caa" },
-  spent: { label: "Spent", color: "#56949f" },
+  budget: { label: "Budget", color: "#a3a3a3" },
+  spent: { label: "Spent", color: "#0f7a3d" },
 } satisfies ChartConfig;
 
 export default function Budget() {
@@ -102,7 +102,7 @@ export default function Budget() {
   }, [budgets]);
 
   const chartData = useMemo(() => budgets.map((b) => ({ category: b.category, budget: b.limit, spent: b.spent })), [budgets]);
-  const gridColor = isDark ? "#44415a" : "#efeef5";
+  const gridColor = isDark ? "#333333" : "#e6e6e3";
 
   if (loading) return <BudgetSkeleton />;
   if (error) return <ErrorDisplay message={error} onRetry={() => fetchData(currentMonth, currentYear)} title={t("common.error")} />;
@@ -205,16 +205,16 @@ export default function Budget() {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke={gridColor} opacity={0.5} />
-                <XAxis dataKey="category" tick={{ fill: isDark ? "#e0def4" : "#575279", fontSize: 11 }} tickLine={false} axisLine={false} />
-                <YAxis tick={{ fill: isDark ? "#e0def4" : "#575279", fontSize: 11 }} tickLine={false} axisLine={false} tickFormatter={(v) => `$${v}`} />
+                <XAxis dataKey="category" tick={{ fill: isDark ? "#f5f5f5" : "#0a0a0a", fontSize: 11 }} tickLine={false} axisLine={false} />
+                <YAxis tick={{ fill: isDark ? "#f5f5f5" : "#0a0a0a", fontSize: 11 }} tickLine={false} axisLine={false} tickFormatter={(v) => `$${v}`} />
                 <RechartsTooltip
-                  cursor={{ fill: isDark ? "rgba(196,167,231,0.06)" : "rgba(144,122,169,0.06)" }}
-                  contentStyle={{ background: isDark ? "#2a273f" : "#ffffff", border: `1px solid ${isDark ? "#44415a" : "#dfdee8"}`, borderRadius: 10, fontSize: 12, color: isDark ? "#e0def4" : "#575279" }}
+                  cursor={{ fill: isDark ? "rgba(255,240,163,0.08)" : "rgba(10,10,10,0.05)" }}
+                  contentStyle={{ background: isDark ? "#161616" : "#ffffff", border: `1px solid ${isDark ? "#333333" : "#cfcfcb"}`, borderRadius: 10, fontSize: 12, color: isDark ? "#f5f5f5" : "#0a0a0a" }}
                   formatter={(v: number, name: string) => [formatCurrency(v), name === "budget" ? "Budget" : "Spent"]}
                 />
                 <ChartLegend content={<ChartLegendContent />} />
-                <Bar dataKey="budget" fill={isDark ? "#6e6a86" : "#b4b0c8"} radius={[6, 6, 0, 0]} />
-                <Bar dataKey="spent" fill={isDark ? "#c4a7e7" : "#907aa9"} radius={[6, 6, 0, 0]} />
+                <Bar dataKey="budget" fill={isDark ? "#474747" : "#cfcfcb"} radius={[6, 6, 0, 0]} />
+                <Bar dataKey="spent" fill={isDark ? "#fff0a3" : "#0a0a0a"} radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </ChartContainer>

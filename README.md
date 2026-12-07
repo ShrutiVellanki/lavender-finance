@@ -129,7 +129,7 @@ src/
 
 ## Design System
 
-UI components in `shared/components/` are kept in sync with [lavender-storybook](https://github.com/ShrutiVellanki/lavender-storybook), a copy-paste component library documented with Storybook. Both projects share the same Lavender Dawn / Lavender Moon theme tokens defined in `index.css`.
+UI components in `shared/components/` are kept in sync with [lavender-storybook](https://github.com/ShrutiVellanki/lavender-storybook), a copy-paste component library documented with Storybook. Theme tokens live in `index.css`. The palette is monochrome with a yellow accent, matching [shrutivellanki.com](https://www.shrutivellanki.com/); the token names (`lavenderDawn-*` for light, `lavenderMoon-*` for dark) are kept so components stay in sync with lavender-storybook.
 
 ## Developer Settings
 

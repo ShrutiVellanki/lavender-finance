@@ -58,8 +58,8 @@ export default function AccountDetail() {
 
   useEffect(() => { fetchData(); }, [fetchData]);
 
-  const gridColor = isDark ? "#44415a" : "#efeef5";
-  const lineColor = isDark ? "#c4a7e7" : "#907aa9";
+  const gridColor = isDark ? "#333333" : "#e6e6e3";
+  const lineColor = isDark ? "#fff0a3" : "#0a0a0a";
 
   const sampledChart = useMemo(() => {
     if (chartPoints.length <= 60) return chartPoints;
@@ -98,7 +98,7 @@ export default function AccountDetail() {
                   <CartesianGrid strokeDasharray="3 3" stroke={gridColor} opacity={0.5} />
                   <XAxis
                     dataKey="date"
-                    tick={{ fill: isDark ? "#e0def4" : "#575279", fontSize: 10 }}
+                    tick={{ fill: isDark ? "#f5f5f5" : "#0a0a0a", fontSize: 10 }}
                     tickLine={false}
                     axisLine={false}
                     tickFormatter={(d) => new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
@@ -106,13 +106,13 @@ export default function AccountDetail() {
                     minTickGap={40}
                   />
                   <YAxis
-                    tick={{ fill: isDark ? "#e0def4" : "#575279", fontSize: 10 }}
+                    tick={{ fill: isDark ? "#f5f5f5" : "#0a0a0a", fontSize: 10 }}
                     tickLine={false}
                     axisLine={false}
                     tickFormatter={(v) => `$${(v / 1000).toFixed(0)}k`}
                   />
                   <RechartsTooltip
-                    contentStyle={{ background: isDark ? "#2a273f" : "#ffffff", border: `1px solid ${isDark ? "#44415a" : "#dfdee8"}`, borderRadius: 10, fontSize: 12 }}
+                    contentStyle={{ background: isDark ? "#161616" : "#ffffff", border: `1px solid ${isDark ? "#333333" : "#cfcfcb"}`, borderRadius: 10, fontSize: 12 }}
                     formatter={(v: number) => [formatCurrency(v), "Balance"]}
                     labelFormatter={(l) => new Date(l).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
                   />

@@ -70,7 +70,7 @@ const CardFront = ({ data }: { data: CreditCardData }) => {
   const displayNumber = data.number ? maskCardNumber(data.number) : "•••• •••• •••• ••••"
 
   return (
-    <div className="absolute inset-0 backface-hidden rounded-2xl p-6 flex flex-col justify-between bg-gradient-to-br from-lavenderDawn-iris via-lavenderDawn-pine to-lavenderDawn-foam dark:from-lavenderMoon-iris dark:via-lavenderMoon-pine dark:to-lavenderMoon-foam shadow-2xl overflow-hidden">
+    <div className="absolute inset-0 backface-hidden rounded-2xl p-6 flex flex-col justify-between bg-gradient-to-br from-brand-ink via-[#1f1f1f] to-[#3a3a3a] ring-1 ring-white/15 shadow-2xl overflow-hidden">
       <div className="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-white/10" />
       <div className="absolute -bottom-16 -left-8 w-56 h-56 rounded-full bg-white/5" />
       <div className="relative flex items-start justify-between">
@@ -106,7 +106,7 @@ const CardBack = ({ data }: { data: CreditCardData }) => {
 
   return (
     <div
-      className="absolute inset-0 backface-hidden rounded-2xl flex flex-col justify-between bg-gradient-to-br from-lavenderDawn-iris via-lavenderDawn-pine to-lavenderDawn-foam dark:from-lavenderMoon-iris dark:via-lavenderMoon-pine dark:to-lavenderMoon-foam shadow-2xl overflow-hidden"
+      className="absolute inset-0 backface-hidden rounded-2xl flex flex-col justify-between bg-gradient-to-br from-brand-ink via-[#1f1f1f] to-[#3a3a3a] ring-1 ring-white/15 shadow-2xl overflow-hidden"
       style={{ transform: "rotateY(180deg)" }}
     >
       <div className="mt-8 h-10 bg-black/80 w-full" />
@@ -195,7 +195,7 @@ export const CreditCardForm: React.FC<CreditCardFormProps> = ({ onSubmit, classN
         </div>
         <button
           type="submit"
-          className="w-full py-3 rounded-xl font-medium text-sm tracking-wide text-primary-foreground bg-gradient-to-r from-lavenderDawn-iris to-lavenderDawn-pine dark:from-lavenderMoon-iris dark:to-lavenderMoon-pine hover:opacity-90 active:scale-[0.98] transition-all duration-200 shadow-lg"
+          className="w-full py-3 rounded-xl font-medium text-sm tracking-wide text-primary-foreground bg-lavenderDawn-iris dark:bg-lavenderMoon-iris hover:opacity-90 active:scale-[0.98] transition-all duration-200 shadow-lg"
         >
           Add Card
         </button>

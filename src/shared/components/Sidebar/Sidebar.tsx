@@ -1,5 +1,5 @@
 import React from "react"
-import { ChevronLeft, ChevronRight, PiggyBank } from "lucide-react"
+import { ChevronLeft, ChevronRight, TrendingUp } from "lucide-react"
 import { cn } from "@/shared/utils"
 import { Tooltip } from "@/shared/components/Tooltip"
 import type { SidebarProps } from "./Sidebar.types"
@@ -31,7 +31,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       >
         {brand ?? (
           <div className="flex items-center gap-2.5 min-w-0">
-            <PiggyBank className="w-[22px] h-[22px] shrink-0 text-lavenderDawn-iris dark:text-lavenderMoon-iris" />
+            <TrendingUp className="w-[22px] h-[22px] shrink-0 p-1 rounded-full bg-brand-yellow-soft text-brand-ink ring-2 ring-brand-ink" />
             {!collapsed && (
               <span className="text-[15px] font-semibold tracking-[-0.02em] text-lavenderDawn-text dark:text-lavenderMoon-text truncate">
                 Lavender Finance
@@ -74,7 +74,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   "group w-full flex items-center gap-3 rounded-lg transition-all duration-150",
                   collapsed ? "justify-center px-0 py-2.5" : "px-3 py-2",
                   item.isActive
-                    ? "bg-lavenderDawn-iris/10 dark:bg-lavenderMoon-iris/10 text-lavenderDawn-iris dark:text-lavenderMoon-iris font-medium"
+                    ? "bg-brand-yellow-soft text-brand-ink font-semibold"
                     : "text-lavenderDawn-subtle dark:text-lavenderMoon-subtle hover:text-lavenderDawn-text dark:hover:text-lavenderMoon-text hover:bg-lavenderDawn-highlightLow/60 dark:hover:bg-lavenderMoon-highlightLow/60",
                 )}
               >
